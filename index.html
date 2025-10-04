@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to top left, #800080, #0000FF);
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .calculator {
+            background: rgba(0, 20, 25, 0.7);
+            padding: 2rem;
+            border-radius: 40px;
+            width: 90%;
+            max-width: 400px;
+            min-width: 280px;
+            box-shadow: 0 0 20px aqua;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.6rem 0;
+            border: 1px solid aqua;
+            border-radius: 30px;
+            font-size: 1rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            box-shadow: 0 0 10px aqua;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px aqua;
+        }
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            background: aqua;
+            color: black;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px aqua;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: cyan;
+            box-shadow: 0 0 20px aqua;
+            transform: scale(1.02);
+        }
+        .result {
+            margin-top: 1rem;
+            background: rgba(0, 50, 60, 0.7);
+            padding: 0.8rem;
+            border-radius: 30px;
+            font-weight: bold;
+            color: aqua;
+            box-shadow: 0 0 10px aqua;
+            word-wrap: break-word;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .calculator {
+                padding: 1.5rem;
+            }
+            input, button {
+                font-size: 0.9rem;
+                padding: 0.6rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            .result {
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 400px) {
+            .calculator {
+                padding: 1rem;
+                min-width: 240px;
+            }
+            input, button {
+                font-size: 0.85rem;
+                padding: 0.5rem;
+            }
+            h2 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Percentage Calculator</h2>
+        <input type="text" id="number" placeholder="Enter number">
+        <input type="text" id="percentage" placeholder="Enter percentage">
+        <button type="button" onclick="calculatePercentage()">Calculate</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <audio id="resultAudio" src="mixkit-airplane-seatbelt-tone-1585.wav"></audio>
+
+    <script>
+        function toEnglishDigits(str) {
+            if (!str) return '';
+            return str.replace(/[٠-٩]/g, d => '0123456789'[parseInt(d)]).replace(/,/g, '.');
+        }
+
+        function calculatePercentage() {
+            let numberVal = toEnglishDigits(document.getElementById('number').value.trim());
+            let percentageVal = toEnglishDigits(document.getElementById('percentage').value.trim());
+            let number = parseFloat(numberVal);
+            let percentage = parseFloat(percentageVal);
+            let resultDiv = document.getElementById('result');
+            let audio = document.getElementById('resultAudio');
+
+            // Reset result animation
+            resultDiv.classList.remove('show');
+
+            if (isNaN(number) || isNaN(percentage)) {
+                resultDiv.innerHTML = '<span style="color:red">Please enter valid numbers</span>';
+                setTimeout(() => resultDiv.classList.add('show'), 10);
+                return;
+            }
+
+            let result = (number * percentage) / 100;
+            resultDiv.innerHTML = `<span style="color:cyan; font-size:1.4rem">${result.toFixed(2)}</span>`;
+            setTimeout(() => resultDiv.classList.add('show'), 10);
+
+            // Play the audio
+            audio.play().catch(function(error) {
+                console.log("Audio playback failed: ", error);
+            });
+        }
+    </script>
+</body>
+</html>
